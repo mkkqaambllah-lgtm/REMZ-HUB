@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REMZ HUB</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#090912;
+  color:white;
+}
+header{
+  text-align:center;
+  padding:28px 15px;
+  background:linear-gradient(135deg,#26004d,#111126);
+  border-bottom:2px solid #a020f0;
+}
+header h1{
+  color:#c77dff;
+  font-size:35px;
+  margin:5px;
+}
+header p{color:#ccc}
+.container{
+  max-width:850px;
+  margin:25px auto;
+  padding:15px;
+}
+.panel{
+  background:#171725;
+  border:1px solid #39304d;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:20px;
+}
+h2{color:#c77dff}
+input{
+  width:100%;
+  padding:14px;
+  border:1px solid #7740a8;
+  border-radius:9px;
+  background:#0c0c17;
+  color:white;
+  font-size:16px;
+  margin:10px 0;
+}
+button{
+  background:#8b24d6;
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:12px 18px;
+  font-size:15px;
+  cursor:pointer;
+  margin:5px;
+}
+button:hover{background:#a94cff}
+#message{color:#d7a7ff;margin-top:12px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:12px;
+}
+.item{
+  background:#222235;
+  border:1px solid #49335f;
+  border-radius:12px;
+  padding:18px 10px;
+  text-align:center;
+}
+.item .emoji{font-size:35px}
+.item h3{margin:10px 0;color:#e0baff}
+.item p{color:#bbb;font-size:13px}
+.note{
+  color:#aaa;
+  font-size:13px;
+  line-height:1.7;
+}
+footer{
+  text-align:center;
+  color:#777;
+  padding:25px;
+}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>REMZ HUB</h1>
+  <p>YOUR ROBLOX EXPERIENCE STARTS HERE</p>
+</header>
+
+<div class="container">
+
+  <section class="panel" id="login">
+    <h2>🔐 تفعيل المفتاح</h2>
+    <p>أدخل مفتاح REMZ HUB للدخول.</p>
+    <input id="key" placeholder="Enter your key">
+    <button onclick="verifyKey()">تحقق من المفتاح</button>
+    <button onclick="getKey()">الحصول على مفتاح</button>
+    <div id="message"></div>
+    <p class="note">مفتاح التجربة: REMZ-DEMO</p>
+  </section>
+
+  <main id="content" class="hidden">
+
+    <section class="panel">
+      <h2>مرحباً بك في REMZ HUB</h2>
+      <p>اختار القسم الذي تريد استكشافه.</p>
+    </section>
+
+    <section class="panel">
+      <h2>💃 قسم الرقصات</h2>
+      <div class="grid">
+        <div class="item">
+          <div class="emoji">🕺</div>
+          <h3>Dance</h3>
+          <p>عرض الرقصات</p>
+          <button onclick="showInfo('الرقصات التجريبية قريباً')">استكشاف</button>
+        </div>
+        <div class="item">
+          <div class="emoji">🎵</div>
+          <h3>Emotes</h3>
+          <p>الحركات التعبيرية</p>
+          <button onclick="showInfo('الحركات التجريبية قريباً')">استكشاف</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>👕 قسم الأزياء</h2>
+      <div class="grid">
+        <div class="item">
+          <div class="emoji">👕</div>
+          <h3>Outfits</h3>
+          <p>أفكار وتنسيقات ملابس</p>
+          <button onclick="showInfo('قسم الأزياء قريباً')">استكشاف</button>
+        </div>
+        <div class="item">
+          <div class="emoji">🧢</div>
+          <h3>Accessories</h3>
+          <p>الإكسسوارات</p>
+          <button onclick="showInfo('قسم الإكسسوارات قريباً')">استكشاف</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>👤 Headless</h2>
+      <div class="item">
+        <div class="emoji">👤</div>
+        <h3>Headless</h3>
+        <p>معلومات عن العنصر الرسمي وطرق الحصول عليه من Roblox.</p>
+        <button onclick="showInfo('لا يمكن للموقع منح عناصر مدفوعة أو تجاوز ملكيتها.')">التفاصيل</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>⭐ REMZ HUB</h2>
+      <p class="note">
+        هذه نسخة تجريبية لواجهة الموقع. لا تمنح Robux أو عناصر مدفوعة،
+        ولا تنفذ سكربتات داخل ألعاب الآخرين.
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<footer>REMZ HUB © 2026</footer>
+
+<script>
+function verifyKey(){
+  const key=document.getElementById("key").value.trim();
+  const message=document.getElementById("message");
+
+  if(key==="REMZ-DEMO"){
+    message.textContent="تم قبول المفتاح التجريبي!";
+    document.getElementById("content").classList.remove("hidden");
+    document.getElementById("login").classList.add("hidden");
+  }else{
+    message.textContent="المفتاح غير صحيح.";
+  }
+}
+
+function getKey(){
+  document.getElementById("message").textContent=
+  "نظام الحصول على المفاتيح سيضاف لاحقاً.";
+}
+
+function showInfo(text){
+  alert(text);
+}
+</script>
+
+</body>
+</html>
